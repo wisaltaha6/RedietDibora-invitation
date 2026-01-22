@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RSVP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      font-family: Georgia, serif;
+      background: #fdfaf6;
+      text-align: center;
+      padding: 20px 12px;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+    }
+
+    input, select {
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+      border: 2px solid #c9a227;
+      border-radius: 30px;
+      font-size: 20px;
+    }
+
+    .guest-input {
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+      font-size: 20px;
+      border-radius: 30px;
+      border: 2px solid #c9a227;
+      margin-top: 10px;
+    }
+
+    .gold-button {
+      background: #c9a227;
+      color: white;
+      padding: 18px 36px;
+      border-radius: 35px;
+      font-size: 20px;
+      text-decoration: none;
+      margin: 12px 0;
+      cursor: pointer;
+      border: none;
+      width: 100%;
+      max-width: 420px;
+      transition: transform 0.15s ease;
+    }
+
+    .gold-button:hover {
+      transform: scale(1.03);
+    }
+
+    #guestContainer {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    select option {
+      font-size: 20px;
+    }
+
+    @media (min-width: 768px) {
+      h1 { font-size: 36px; }
+      input, select, .guest-input, .gold-button {
+        font-size: 18px;
+        max-width: 360px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<section class="section">
+  <h1>RSVP</h1>
+
+  <form id="rsvpForm"
+        action="https://formspree.io/f/mzddqbje"
+        method="POST"
+        target="_blank">
+
+    <input name="yourName" placeholder="Your Name" required>
+
+    <div id="guestContainer"></div>
+
+    <button type="button" id="addGuest" class="gold-button">Add Guest</button>
+
+    <select name="attendance" required>
+      <option value="">Will you attend?</option>
+      <option value="Yes">Yes, I will attend</option>
+      <option value="No">Sorry, I cannot attend</option>
+    </select>
+
+    <button class="gold-button" type="submit">Submit</button>
+  </form>
+
+  <a href="index.html" class="gold-button">Back</a>
+</section>
+
+<!-- MUSIC -->
+<audio id="weddingMusic" preload="auto" playsinline loop>
+  <source src="weddingmusic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // === ADD GUEST LOGIC ===
+  const addGuestBtn = document.getElementById("addGuest");
+  const guestContainer = document.getElementById("guestContainer");
+
+  let guestCount = 0;
+  const maxGuests = 6;
+
+  addGuestBtn.addEventListener("click", () => {
+    if (guestCount < maxGuests) {
+      guestCount++;
+      const input = document.createElement("input");
+      input.type = "text";
+      input.name = "guest" + guestCount;
+      input.placeholder = "Guest " + guestCount + " Name";
+      input.className = "guest-input";
+      guestContainer.appendChild(input);
+    } else {
+      alert("You can add up to 6 guests only.");
+    }
+  });
+
+  // === MUSIC LOGIC ===
+  const music = document.getElementById("weddingMusic");
+  let musicStarted = false;
+
+  function unlockMusic() {
+    if (!musicStarted) {
+      music.play().catch(() => {});
+      musicStarted = true;
+      document.removeEventListener("touchstart", unlockMusic);
+      document.removeEventListener("click", unlockMusic);
+      document.removeEventListener("scroll", unlockMusic);
+    }
+  }
+
+  // Listen for first interaction anywhere to start music
+  document.addEventListener("touchstart", unlockMusic);
+  document.addEventListener("click", unlockMusic);
+  document.addEventListener("scroll", unlockMusic);
+
+  // OPTIONAL: try autoplay (some browsers allow desktop autoplay)
+  window.addEventListener("load", () => {
+    music.play().catch(() => {});
+  });
+</script>
+
+</body>
+</html>

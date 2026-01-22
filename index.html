@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TAP SCREEN -->
+<div id="tapScreen">
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    <div class="monogram">R & D</div>
+    <p class="tap-text">Tap to open invitation</p>
+    <p class="tap-text">ናይ ዕድመ ንምኽፋት ኣብዚ ጠውቕ</p>
+</div>
+
+<!-- INVITATION -->
+<div id="invitation" class="hidden invitation-bg">
+
+    <!-- PHOTO -->
+    <section class="section fade-scroll">
+        <div class="oval-frame">
+            <img src="couple.jpg" class="couple-photo">
+        </div>
+    </section>
+
+    <!-- BUTTON -->
+    <section class="section fade-scroll">
+        <a href="rsvp.html" class="gold-button">RSVP</a>
+    </section>
+
+    <!-- NAMES -->
+    <section class="section fade-scroll">
+        <h1>
+            <span class="english-names">
+                Mr. Zemichael, Rediet<br> 
+                <span class="gold-symbol">&</span><br>
+                Miss Yimesgen, Dibora
+            </span>
+        </h1>
+
+        <h3>
+            ኣቶ. ረዲኤት ስብሃቱ <br>
+            <span class="gold-symbol">ምስ</span><br>
+            ወ/ት ዲቦራ ተኽለ
+        </h3>
+    </section>
+
+    <!-- DETAILS -->
+    <section class="section fade-scroll">
+        <h2 class="section-title">Wedding Details</h2>
+        <p class="details">
+
+            "God has made everything beautiful in its time... " (Ecclesiastes 3:1) <br>
+            " እግዚኣብሔር ኣምላኽ ንኹሉ በቢጊዜኡ ጽቡቕ ገበሮ።... " (መክብብ 3፤11) <br> <br>
+
+            As this is the day we enter into our marriage covenant,<br>
+            we cordially invite you to celebrate with us and share in our joy. <br><br>
+
+            ቃል ኪዳን ንኣስርሉ ዕለት ስለዝኾነ ኣብቲ ኣበባናን ሓጎስናን ምሳና ሓቢርኩም <br>
+            ንኽትውዕሉ ብኽብሪ ንዕድሙኩም።<br><br>
+
+            April 25 2026 Ceremony 2:00 pm -4:00 pm <br>
+            Reception April 25 2026 6:00 pm - 11:00 pm <br> <br>
+
+            ናይ ቃል ኪዳን ግዜ <br>
+            ቀዳም 25 ሚያዝያ 2026 2:00 ድ.ቀ- 4:00 ድ.ቀ <br> <br>
+            ናይ ድራር ግዜ <br>
+            ቀዳም 25 ሚያዝያ 2026 ምሸት 6:00 ድ.ቀ - 11:00 ድ.ቀ.
+        </p>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="section fade-scroll">
+        <h2 class="section-title">Countdown</h2>
+        <div class="countdown-wrapper">
+            <div class="note"><span id="days">0</span><small>Days</small></div>
+            <div class="note"><span id="hours">0</span><small>Hours</small></div>
+            <div class="note"><span id="minutes">0</span><small>Minutes</small></div>
+        </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="section fade-scroll location-section">
+        <h2 class="section-title">Location</h2>
+        <div class="location-card" onclick="window.open('https://www.google.com/maps/search/?api=1&query=Cypress+Ridge+Columbia')">
+            📍 Cypress Ridge, Columbia  
+            <div class="map-hint">Tap to open Google Maps</div>
+        </div>
+    </section>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="weddingMusic" preload="auto" playsinline>
+  <source src="weddingmusic.mp3" type="audio/mpeg">
+</audio>
+<script src="script.js"></script>
+</body>
+</html>
